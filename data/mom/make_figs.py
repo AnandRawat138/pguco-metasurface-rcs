@@ -58,7 +58,7 @@ h, l = axs[1].get_legend_handles_labels(); fig.legend(h, l, ncol=3, fontsize=6.5
 fig.tight_layout(rect=(0, 0.13, 1, 1)); fig.savefig(OUT + "worstcase_models.pdf"); plt.close(fig)
 # ---- Fig: super-cell vs PO
 fig, ax = plt.subplots(figsize=(3.4, 2.3))
-mk = {2: "s", 4: "o", 6: "D"}
+mk = {2: "s", 4: "o", 6: "D", 8: "^"}
 for fn in sorted(glob.glob("supercell_*_th0_TE*.json")):
     d = json.load(open(fn)); c = BLUE if d["design"] == "baseline" else ORANGE
     for r in d["rows"]:
