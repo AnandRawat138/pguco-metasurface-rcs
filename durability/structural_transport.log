@@ -1,0 +1,188 @@
+﻿verification: {'navier_w_coeff': np.float64(0.00406), 'navier_w_coeff_classical': 0.00406, 'navier_M_coeff': np.float64(0.04899), 'navier_M_coeff_classical': 0.04901, 'vonkarman_small_load_vs_navier': np.float64(0.99827)}
+limit pressure kPa 24.7  envelope q kPa {'VD_390KEAS_6km': 24.7, 'MD_0.89_11km': 12.5, 'cruise_M0.85_11km': 11.4, 'VD_390KEAS_SL_hotday': 24.7}
+bare panel: w/t linear 4.1, f1 114.7 Hz
+
+== BARE BOARD, edge-supported 300 x 300 mm panel
+  FAIL  MS    -0.75  deflection at limit pressure [mm]: 3.963 vs 1  von Karman, immovable edges
+  PASS  MS    +6.26  FR4 tension, ultimate pressure [MPa]: 33.05 vs 240  von Karman
+  PASS  MS   +12.29  FR4 compression, ultimate pressure [MPa]: 21.07 vs 280  von Karman
+  PASS  MS    +0.84  Cu_pattern no yield at limit pressure [MPa]: 81.69 vs 150  von Karman
+  FAIL  MS    -0.13  Cu_ground no yield at limit pressure [MPa]: 171.8 vs 150  von Karman
+  PASS  MS    +1.24  Cu_pattern acoustic fatigue, 3-sigma [MPa]: 26.75 vs 60  Miles, von Karman
+  PASS  MS   +12.28  FR4 acoustic fatigue, 3-sigma [MPa]: 5.646 vs 75  Miles, von Karman
+  PASS  MS    +0.54  Cu_ground acoustic fatigue, 3-sigma [MPa]: 38.96 vs 60  Miles, von Karman
+
+== BARE BOARD bonded to 1.6 mm Al skin
+  FAIL  MS    -0.81  Cu no yield at limit skin strain + thermal [MPa]: 778.6 vs 150  equal-biaxial strain
+  PASS  MS    +0.63  FR4 at ultimate skin strain + thermal [MPa]: 147.4 vs 240  
+  FAIL  MS    -0.77  Cu fatigue, +/-50 % limit strain per flight [MPa]: 265.9 vs 60  ground-air-ground + gusts
+  FAIL  MS    -0.82  adhesive shear at board edge, ultimate + thermal [MPa]: 131.4 vs 24  Volkersen
+
+== BARE BOARD bonded to 2 mm CFRP skin
+  FAIL  MS    -0.87  Cu no yield at limit skin strain + thermal [MPa]: 1128 vs 150  equal-biaxial strain
+  PASS  MS    +0.50  FR4 at ultimate skin strain + thermal [MPa]: 160.4 vs 240  
+  FAIL  MS    -0.77  Cu fatigue, +/-50 % limit strain per flight [MPa]: 265.9 vs 60  ground-air-ground + gusts
+  FAIL  MS    -0.82  adhesive shear at board edge, ultimate + thermal [MPa]: 135.9 vs 24  Volkersen
+
+== THERMAL, max surface temperature 85.0 C
+  PASS  MS    +0.02  FR4 standard (Tg 135): max operating temperature [C]: 85 vs 87  
+  PASS  MS    +0.55  FR4 high-Tg (Tg 180): max operating temperature [C]: 85 vs 132  
+  FAIL  MS    -0.15  epoxy film adhesive, 120 C cure: max operating temperature [C]: 85 vs 72  
+  PASS  MS    +0.55  epoxy film adhesive, 177 C cure (Tg 180): max operating temperature [C]: 85 vs 132  
+  PASS  MS    +1.14  cyanate-ester quartz cover: max operating temperature [C]: 85 vs 182  
+  PASS  MS    +0.55  epoxy CFRP backing (177 C cure): max operating temperature [C]: 85 vs 132  
+
+sizing (lightest passing build-up per cover/backing; first failures otherwise):
+  quartz_CE CFRP_QI   core   3.0 face 0.25   8.55 kg/m2  fail  minMS -0.42  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  quartz_CE CFRP_QI   core   3.0 face 0.50   9.32 kg/m2  fail  minMS -0.44  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  quartz_CE CFRP_QI   core   3.0 face 0.75  10.10 kg/m2  fail  minMS -0.30  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  quartz_CE CFRP_QI   core   4.0 face 0.25   8.60 kg/m2  fail  minMS -0.54  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  quartz_CE CFRP_QI   core   4.0 face 0.50   9.37 kg/m2  fail  minMS -0.33  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  quartz_CE CFRP_QI   core   4.0 face 0.75  10.15 kg/m2  fail  minMS -0.17  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  quartz_CE CFRP_QI   core   5.0 face 0.25   8.64 kg/m2  fail  minMS -0.44  ['deflection at limit pressure [mm]']
+  quartz_CE CFRP_QI   core   5.0 face 0.50   9.42 kg/m2  fail  minMS -0.21  ['deflection at limit pressure [mm]']
+  quartz_CE CFRP_QI   core   5.0 face 0.75  10.19 kg/m2  fail  minMS -0.04  ['deflection at limit pressure [mm]']
+  quartz_CE CFRP_QI   core   6.0 face 0.25   8.69 kg/m2  fail  minMS -0.35  ['deflection at limit pressure [mm]']
+  quartz_CE CFRP_QI   core   6.0 face 0.50   9.47 kg/m2  fail  minMS -0.09  ['deflection at limit pressure [mm]']
+  quartz_CE CFRP_QI   core   6.0 face 0.75  10.24 kg/m2  PASS  minMS +0.10  []
+  quartz_CE CFRP_QI   core   8.0 face 0.25   8.79 kg/m2  fail  minMS -0.13  ['deflection at limit pressure [mm]']
+  quartz_CE CFRP_QI   core   8.0 face 0.50   9.56 kg/m2  PASS  minMS +0.18  []
+  quartz_CE CFRP_QI   core   8.0 face 0.75  10.34 kg/m2  PASS  minMS +0.38  []
+  quartz_CE CFRP_QI   core  10.0 face 0.25   8.88 kg/m2  PASS  minMS +0.10  []
+  quartz_CE CFRP_QI   core  10.0 face 0.50   9.66 kg/m2  PASS  minMS +0.45  []
+  quartz_CE CFRP_QI   core  10.0 face 0.75  10.43 kg/m2  PASS  minMS +0.57  []
+  quartz_CE CFRP_QI   core  12.7 face 0.25   9.01 kg/m2  PASS  minMS +0.44  []
+  quartz_CE CFRP_QI   core  12.7 face 0.50   9.79 kg/m2  PASS  minMS +0.75  []
+  quartz_CE CFRP_QI   core  12.7 face 0.75  10.56 kg/m2  PASS  minMS +0.60  []
+  quartz_CE CFRP_QI   core  15.0 face 0.25   9.12 kg/m2  PASS  minMS +0.56  []
+  quartz_CE CFRP_QI   core  15.0 face 0.50   9.90 kg/m2  PASS  minMS +0.73  []
+  quartz_CE CFRP_QI   core  15.0 face 0.75  10.67 kg/m2  PASS  minMS +0.62  []
+  quartz_CE CFRP_QI   core  20.0 face 0.25   9.36 kg/m2  PASS  minMS +0.53  []
+  quartz_CE CFRP_QI   core  20.0 face 0.50  10.14 kg/m2  PASS  minMS +0.71  []
+  quartz_CE CFRP_QI   core  20.0 face 0.75  10.91 kg/m2  PASS  minMS +0.65  []
+  quartz_CE CFRP_QI   core  25.0 face 0.25   9.60 kg/m2  PASS  minMS +0.51  []
+  quartz_CE CFRP_QI   core  25.0 face 0.50  10.38 kg/m2  PASS  minMS +0.69  []
+  quartz_CE CFRP_QI   core  25.0 face 0.75  11.15 kg/m2  PASS  minMS +0.68  []
+  quartz_CE eglass_EP core   3.0 face 0.25   8.72 kg/m2  fail  minMS -0.59  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  quartz_CE eglass_EP core   3.0 face 0.50   9.67 kg/m2  fail  minMS -0.59  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  quartz_CE eglass_EP core   3.0 face 0.75  10.62 kg/m2  fail  minMS -0.46  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  quartz_CE eglass_EP core   4.0 face 0.25   8.77 kg/m2  fail  minMS -0.53  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  quartz_CE eglass_EP core   4.0 face 0.50   9.72 kg/m2  fail  minMS -0.51  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  quartz_CE eglass_EP core   4.0 face 0.75  10.67 kg/m2  fail  minMS -0.36  ['deflection at limit pressure [mm]']
+  quartz_CE eglass_EP core   5.0 face 0.25   8.82 kg/m2  fail  minMS -0.62  ['deflection at limit pressure [mm]']
+  quartz_CE eglass_EP core   5.0 face 0.50   9.77 kg/m2  fail  minMS -0.42  ['deflection at limit pressure [mm]']
+  quartz_CE eglass_EP core   5.0 face 0.75  10.72 kg/m2  fail  minMS -0.25  ['deflection at limit pressure [mm]']
+  quartz_CE eglass_EP core   6.0 face 0.25   8.87 kg/m2  fail  minMS -0.55  ['deflection at limit pressure [mm]']
+  quartz_CE eglass_EP core   6.0 face 0.50   9.82 kg/m2  fail  minMS -0.32  ['deflection at limit pressure [mm]']
+  quartz_CE eglass_EP core   6.0 face 0.75  10.77 kg/m2  fail  minMS -0.13  ['deflection at limit pressure [mm]']
+  quartz_CE eglass_EP core   8.0 face 0.25   8.96 kg/m2  fail  minMS -0.40  ['deflection at limit pressure [mm]']
+  quartz_CE eglass_EP core   8.0 face 0.50   9.91 kg/m2  fail  minMS -0.11  ['deflection at limit pressure [mm]']
+  quartz_CE eglass_EP core   8.0 face 0.75  10.86 kg/m2  PASS  minMS +0.11  []
+  quartz_CE eglass_EP core  10.0 face 0.25   9.06 kg/m2  fail  minMS -0.23  ['deflection at limit pressure [mm]']
+  quartz_CE eglass_EP core  10.0 face 0.50  10.01 kg/m2  PASS  minMS +0.12  []
+  quartz_CE eglass_EP core  10.0 face 0.75  10.96 kg/m2  PASS  minMS +0.37  []
+  quartz_CE eglass_EP core  12.7 face 0.25   9.19 kg/m2  PASS  minMS +0.02  []
+  quartz_CE eglass_EP core  12.7 face 0.50  10.14 kg/m2  PASS  minMS +0.45  []
+  quartz_CE eglass_EP core  12.7 face 0.75  11.09 kg/m2  PASS  minMS +0.74  []
+  quartz_CE eglass_EP core  15.0 face 0.25   9.30 kg/m2  PASS  minMS +0.26  []
+  quartz_CE eglass_EP core  15.0 face 0.50  10.25 kg/m2  PASS  minMS +0.75  []
+  quartz_CE eglass_EP core  15.0 face 0.75  11.20 kg/m2  PASS  minMS +1.06  []
+  quartz_CE eglass_EP core  20.0 face 0.25   9.54 kg/m2  PASS  minMS +0.81  []
+  quartz_CE eglass_EP core  20.0 face 0.50  10.49 kg/m2  PASS  minMS +1.41  []
+  quartz_CE eglass_EP core  20.0 face 0.75  11.44 kg/m2  PASS  minMS +1.77  []
+  quartz_CE eglass_EP core  25.0 face 0.25   9.78 kg/m2  PASS  minMS +1.40  []
+  quartz_CE eglass_EP core  25.0 face 0.50  10.73 kg/m2  PASS  minMS +2.10  []
+  quartz_CE eglass_EP core  25.0 face 0.75  11.68 kg/m2  PASS  minMS +2.24  []
+  eglass_EP CFRP_QI   core   3.0 face 0.25   8.62 kg/m2  fail  minMS -0.42  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  eglass_EP CFRP_QI   core   3.0 face 0.50   9.40 kg/m2  fail  minMS -0.44  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  eglass_EP CFRP_QI   core   3.0 face 0.75  10.17 kg/m2  fail  minMS -0.29  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  eglass_EP CFRP_QI   core   4.0 face 0.25   8.67 kg/m2  fail  minMS -0.53  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  eglass_EP CFRP_QI   core   4.0 face 0.50   9.45 kg/m2  fail  minMS -0.33  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  eglass_EP CFRP_QI   core   4.0 face 0.75  10.22 kg/m2  fail  minMS -0.16  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  eglass_EP CFRP_QI   core   5.0 face 0.25   8.72 kg/m2  fail  minMS -0.44  ['deflection at limit pressure [mm]']
+  eglass_EP CFRP_QI   core   5.0 face 0.50   9.49 kg/m2  fail  minMS -0.21  ['deflection at limit pressure [mm]']
+  eglass_EP CFRP_QI   core   5.0 face 0.75  10.27 kg/m2  fail  minMS -0.03  ['deflection at limit pressure [mm]']
+  eglass_EP CFRP_QI   core   6.0 face 0.25   8.77 kg/m2  fail  minMS -0.34  ['deflection at limit pressure [mm]']
+  eglass_EP CFRP_QI   core   6.0 face 0.50   9.54 kg/m2  fail  minMS -0.08  ['deflection at limit pressure [mm]']
+  eglass_EP CFRP_QI   core   6.0 face 0.75  10.32 kg/m2  PASS  minMS +0.10  []
+  eglass_EP CFRP_QI   core   8.0 face 0.25   8.86 kg/m2  fail  minMS -0.12  ['deflection at limit pressure [mm]']
+  eglass_EP CFRP_QI   core   8.0 face 0.50   9.64 kg/m2  PASS  minMS +0.18  []
+  eglass_EP CFRP_QI   core   8.0 face 0.75  10.41 kg/m2  PASS  minMS +0.39  []
+  eglass_EP CFRP_QI   core  10.0 face 0.25   8.96 kg/m2  PASS  minMS +0.11  []
+  eglass_EP CFRP_QI   core  10.0 face 0.50   9.73 kg/m2  PASS  minMS +0.46  []
+  eglass_EP CFRP_QI   core  10.0 face 0.75  10.51 kg/m2  PASS  minMS +0.66  []
+  eglass_EP CFRP_QI   core  12.7 face 0.25   9.09 kg/m2  PASS  minMS +0.44  []
+  eglass_EP CFRP_QI   core  12.7 face 0.50   9.86 kg/m2  PASS  minMS +0.66  []
+  eglass_EP CFRP_QI   core  12.7 face 0.75  10.64 kg/m2  PASS  minMS +0.70  []
+  eglass_EP CFRP_QI   core  15.0 face 0.25   9.20 kg/m2  PASS  minMS +0.49  []
+  eglass_EP CFRP_QI   core  15.0 face 0.50   9.97 kg/m2  PASS  minMS +0.64  []
+  eglass_EP CFRP_QI   core  15.0 face 0.75  10.75 kg/m2  PASS  minMS +0.72  []
+  eglass_EP CFRP_QI   core  20.0 face 0.25   9.44 kg/m2  PASS  minMS +0.45  []
+  eglass_EP CFRP_QI   core  20.0 face 0.50  10.21 kg/m2  PASS  minMS +0.62  []
+  eglass_EP CFRP_QI   core  20.0 face 0.75  10.99 kg/m2  PASS  minMS +0.76  []
+  eglass_EP CFRP_QI   core  25.0 face 0.25   9.68 kg/m2  PASS  minMS +0.44  []
+  eglass_EP CFRP_QI   core  25.0 face 0.50  10.45 kg/m2  PASS  minMS +0.61  []
+  eglass_EP CFRP_QI   core  25.0 face 0.75  11.23 kg/m2  PASS  minMS +0.78  []
+  eglass_EP eglass_EP core   3.0 face 0.25   8.80 kg/m2  fail  minMS -0.58  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  eglass_EP eglass_EP core   3.0 face 0.50   9.75 kg/m2  fail  minMS -0.59  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  eglass_EP eglass_EP core   3.0 face 0.75  10.70 kg/m2  fail  minMS -0.45  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  eglass_EP eglass_EP core   4.0 face 0.25   8.85 kg/m2  fail  minMS -0.52  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  eglass_EP eglass_EP core   4.0 face 0.50   9.80 kg/m2  fail  minMS -0.51  ['deflection at limit pressure [mm]', 'core shear at edge, ultimate [MPa]']
+  eglass_EP eglass_EP core   4.0 face 0.75  10.75 kg/m2  fail  minMS -0.35  ['deflection at limit pressure [mm]']
+  eglass_EP eglass_EP core   5.0 face 0.25   8.89 kg/m2  fail  minMS -0.61  ['deflection at limit pressure [mm]']
+  eglass_EP eglass_EP core   5.0 face 0.50   9.84 kg/m2  fail  minMS -0.41  ['deflection at limit pressure [mm]']
+  eglass_EP eglass_EP core   5.0 face 0.75  10.79 kg/m2  fail  minMS -0.24  ['deflection at limit pressure [mm]']
+  eglass_EP eglass_EP core   6.0 face 0.25   8.94 kg/m2  fail  minMS -0.55  ['deflection at limit pressure [mm]']
+  eglass_EP eglass_EP core   6.0 face 0.50   9.89 kg/m2  fail  minMS -0.32  ['deflection at limit pressure [mm]']
+  eglass_EP eglass_EP core   6.0 face 0.75  10.84 kg/m2  fail  minMS -0.13  ['deflection at limit pressure [mm]']
+  eglass_EP eglass_EP core   8.0 face 0.25   9.04 kg/m2  fail  minMS -0.40  ['deflection at limit pressure [mm]']
+  eglass_EP eglass_EP core   8.0 face 0.50   9.99 kg/m2  fail  minMS -0.10  ['deflection at limit pressure [mm]']
+  eglass_EP eglass_EP core   8.0 face 0.75  10.94 kg/m2  PASS  minMS +0.12  []
+  eglass_EP eglass_EP core  10.0 face 0.25   9.13 kg/m2  fail  minMS -0.23  ['deflection at limit pressure [mm]']
+  eglass_EP eglass_EP core  10.0 face 0.50  10.08 kg/m2  PASS  minMS +0.13  []
+  eglass_EP eglass_EP core  10.0 face 0.75  11.03 kg/m2  PASS  minMS +0.38  []
+  eglass_EP eglass_EP core  12.7 face 0.25   9.26 kg/m2  PASS  minMS +0.03  []
+  eglass_EP eglass_EP core  12.7 face 0.50  10.21 kg/m2  PASS  minMS +0.46  []
+  eglass_EP eglass_EP core  12.7 face 0.75  11.16 kg/m2  PASS  minMS +0.74  []
+  eglass_EP eglass_EP core  15.0 face 0.25   9.37 kg/m2  PASS  minMS +0.26  []
+  eglass_EP eglass_EP core  15.0 face 0.50  10.32 kg/m2  PASS  minMS +0.75  []
+  eglass_EP eglass_EP core  15.0 face 0.75  11.27 kg/m2  PASS  minMS +1.06  []
+  eglass_EP eglass_EP core  20.0 face 0.25   9.61 kg/m2  PASS  minMS +0.81  []
+  eglass_EP eglass_EP core  20.0 face 0.50  10.56 kg/m2  PASS  minMS +1.42  []
+  eglass_EP eglass_EP core  20.0 face 0.75  11.51 kg/m2  PASS  minMS +1.77  []
+  eglass_EP eglass_EP core  25.0 face 0.25   9.85 kg/m2  PASS  minMS +1.41  []
+  eglass_EP eglass_EP core  25.0 face 0.50  10.80 kg/m2  PASS  minMS +2.11  []
+  eglass_EP eglass_EP core  25.0 face 0.75  11.75 kg/m2  PASS  minMS +2.50  []
+
+selected: {'cover': 'quartz_CE', 'backing': 'CFRP_QI', 'core_mm': 10.0, 'face_mm': 0.25, 'mass': 8.88336, 'ok': True, 'min_MS': np.float64(0.10354713148680661), 'failing': []}  f1 345 Hz  w_lim 0.91 mm  cold bow 3.77 mm
+
+== SELECTED BUILD-UP
+  PASS  MS    +0.10  deflection at limit pressure [mm]: 0.9062 vs 1  incl. core shear
+  PASS  MS     +inf  cover tension, ultimate + thermal [MPa]: 0 vs 320  
+  PASS  MS    +6.35  cover compression, ultimate + thermal [MPa]: 38.1 vs 280  
+  PASS  MS   +14.83  FR4 tension, ultimate + thermal [MPa]: 15.16 vs 240  
+  PASS  MS   +58.72  FR4 compression, ultimate + thermal [MPa]: 4.689 vs 280  
+  PASS  MS     +inf  face_in tension, ultimate + thermal [MPa]: 0 vs 400  
+  PASS  MS    +1.72  face_in compression, ultimate + thermal [MPa]: 132.4 vs 360  
+  PASS  MS    +8.78  face_out tension, ultimate + thermal [MPa]: 40.9 vs 400  
+  PASS  MS    +4.44  face_out compression, ultimate + thermal [MPa]: 66.14 vs 360  
+  PASS  MS    +4.72  Cu_pattern no yield, limit pressure alone [MPa]: 26.21 vs 150  
+  PASS  MS  +112.75  Cu_ground no yield, limit pressure alone [MPa]: 1.319 vs 150  
+  PASS  MS    +1.21  Cu_pattern shakedown, limit pressure + thermal cycle range [MPa]: 135.4 vs 300  first-cycle yield allowed, then elastic
+  PASS  MS    +1.14  Cu_ground shakedown, limit pressure + thermal cycle range [MPa]: 140.1 vs 300  first-cycle yield allowed, then elastic
+  PASS  MS    +0.83  core shear at edge, ultimate [MPa]: 0.3064 vs 0.56  ribbon-W (weak) direction
+  PASS  MS   +41.88  core flatwise tension (suction), ultimate [MPa]: 0.03731 vs 1.6  
+  PASS  MS    +0.63  inner/outer CFRP face wrinkling, ultimate [MPa]: 132.4 vs 216  0.5 (Ef Ec Gc)^(1/3)
+  PASS  MS   +35.29  FR4 (upper face) wrinkling, ultimate [MPa]: 4.689 vs 170.2  
+  PASS  MS +2946.48  PU_coat acoustic fatigue, 3-sigma [MPa]: 0.003393 vs 10  Miles
+  PASS  MS  +124.66  cover acoustic fatigue, 3-sigma [MPa]: 0.7958 vs 100  Miles
+  PASS  MS   +80.57  adh_cover acoustic fatigue, 3-sigma [MPa]: 0.1226 vs 10  Miles
+  PASS  MS   +10.48  Cu_pattern acoustic fatigue, 3-sigma [MPa]: 5.226 vs 60  Miles
+  PASS  MS  +100.72  FR4 acoustic fatigue, 3-sigma [MPa]: 0.7373 vs 75  Miles
+  PASS  MS  +227.18  Cu_ground acoustic fatigue, 3-sigma [MPa]: 0.2629 vs 60  Miles
+  PASS  MS +2136.10  adh_back acoustic fatigue, 3-sigma [MPa]: 0.004679 vs 10  Miles
+  PASS  MS +1503.34  face_in acoustic fatigue, 3-sigma [MPa]: 0.1329 vs 200  Miles
+  PASS  MS  +828.29  adh_core1 acoustic fatigue, 3-sigma [MPa]: 0.01206 vs 10  Miles
+  PASS  MS   +24.79  adh_core2 acoustic fatigue, 3-sigma [MPa]: 0.3877 vs 10  Miles
+  PASS  MS   +30.60  face_out acoustic fatigue, 3-sigma [MPa]: 6.33 vs 200  Miles
+  PASS  MS    +4.16  core shear acoustic fatigue, 3-sigma [MPa]: 0.04073 vs 0.21  

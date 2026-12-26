@@ -1,0 +1,1955 @@
+{
+ "assumptions": {
+  "envelope": {
+   "VD_390KEAS_6km": {
+    "M": 0.8640200022300862,
+    "h": 6000,
+    "V": 273.3990718016034,
+    "q": 24655.36974609618,
+    "T_rec_C": 9.107660034917103
+   },
+   "MD_0.89_11km": {
+    "M": 0.89,
+    "h": 11000,
+    "V": 262.61053640238805,
+    "q": 12548.715023632552,
+    "T_rec_C": -25.953693230000027
+   },
+   "cruise_M0.85_11km": {
+    "M": 0.85,
+    "h": 11000,
+    "V": 250.80781566520207,
+    "q": 11446.088378455395,
+    "T_rec_C": -28.637726749999985
+   },
+   "VD_390KEAS_SL_hotday": {
+    "M": 0.5895877258354639,
+    "h": 0,
+    "V": 200.63215553224802,
+    "q": 24655.36974609618,
+    "T_rec_C": 57.82934930790026
+   }
+  },
+  "q_design_kPa": 24.65536974609618,
+  "cp_max": 1.0,
+  "p_limit_kPa": 24.65536974609618,
+  "fos": 1.5,
+  "knockdown": 0.8,
+  "n_load": 2.5,
+  "spl_dB": 150.0,
+  "zeta": 0.02,
+  "T_free_C": 177.0,
+  "T_cold_C": -55.0,
+  "T_hot_soak_C": 85.0,
+  "w_limit_mm": 1.0,
+  "span_m": 0.3,
+  "skin_strain_limit": 0.003,
+  "skin_strain_ult": 0.0045,
+  "lambda_cr": 343.0,
+  "materials": {
+   "FR4": {
+    "E": 22000000000.0,
+    "nu": 0.13,
+    "Xt": 300000000.0,
+    "Xc": 350000000.0,
+    "cte": 1.4e-05,
+    "rho": 1850,
+    "fat": 75000000.0,
+    "Tg": 135
+   },
+   "Cu": {
+    "E": 117000000000.0,
+    "nu": 0.34,
+    "Xt": 250000000.0,
+    "Xc": 250000000.0,
+    "cte": 1.7e-05,
+    "rho": 8960,
+    "fat": 60000000.0,
+    "yld": 150000000.0
+   },
+   "quartz_CE": {
+    "E": 20000000000.0,
+    "nu": 0.12,
+    "Xt": 400000000.0,
+    "Xc": 350000000.0,
+    "cte": 8e-06,
+    "rho": 1750,
+    "fat": 100000000.0,
+    "Tg": 230
+   },
+   "eglass_EP": {
+    "E": 22000000000.0,
+    "nu": 0.13,
+    "Xt": 350000000.0,
+    "Xc": 350000000.0,
+    "cte": 1.3e-05,
+    "rho": 1900,
+    "fat": 85000000.0,
+    "Tg": 180
+   },
+   "PU_coat": {
+    "E": 50000000.0,
+    "nu": 0.45,
+    "Xt": 30000000.0,
+    "Xc": 30000000.0,
+    "cte": 0.00015,
+    "rho": 1200,
+    "fat": 10000000.0
+   },
+   "adhesive": {
+    "E": 2500000000.0,
+    "nu": 0.38,
+    "Xt": 40000000.0,
+    "Xc": 80000000.0,
+    "cte": 5.5e-05,
+    "rho": 1200,
+    "fat": 10000000.0,
+    "tau": 30000000.0,
+    "G": 900000000.0
+   },
+   "CFRP_QI": {
+    "E": 45000000000.0,
+    "nu": 0.3,
+    "Xt": 500000000.0,
+    "Xc": 450000000.0,
+    "cte": 2.5e-06,
+    "rho": 1550,
+    "fat": 200000000.0,
+    "Tg": 180
+   },
+   "nomex48": {
+    "E": 1000000.0,
+    "nu": 0.3,
+    "Xt": 1000000000.0,
+    "Xc": 1000000000.0,
+    "cte": 3.5e-05,
+    "rho": 48,
+    "fat": 1000000000.0,
+    "GL": 40000000.0,
+    "GW": 25000000.0,
+    "tauL": 1200000.0,
+    "tauW": 700000.0,
+    "Ez": 140000000.0,
+    "flatwise": 2000000.0
+   },
+   "Al2024": {
+    "E": 72000000000.0,
+    "nu": 0.33,
+    "Xt": 440000000.0,
+    "Xc": 440000000.0,
+    "cte": 2.3e-05,
+    "rho": 2780,
+    "fat": 140000000.0,
+    "yld": 325000000.0
+   }
+  }
+ },
+ "verification": {
+  "navier_w_coeff": 0.004062352534460031,
+  "navier_w_coeff_classical": 0.00406,
+  "navier_M_coeff": 0.048990119782692174,
+  "navier_M_coeff_classical": 0.04900538461538461,
+  "vonkarman_small_load_vs_navier": 0.9982735022949264
+ },
+ "bare_panel": {
+  "areal_mass_kg_m2": 5.97336,
+  "thickness_mm": 3.07,
+  "p_limit_kPa": 24.80186640009618,
+  "p_ult_kPa": 37.20279960014427,
+  "w_limit_linear_mm": 12.662419124756175,
+  "w_over_t": 4.124566490148592,
+  "w_limit_vonkarman_mm": 3.9626071868993846,
+  "w_ult_vonkarman_mm": 4.642715382175727,
+  "f1_Hz": 114.6603259900261,
+  "acoustic_equiv_rms_pressure_kPa": 0.9537486351559358,
+  "cold_bow_mm": 1.1395307113524384,
+  "checks": [
+   {
+    "check": "deflection at limit pressure [mm]",
+    "applied": 3.9626071868993846,
+    "allowable": 1.0,
+    "MS": -0.7476408957955611,
+    "ok": false,
+    "note": "von Karman, immovable edges"
+   },
+   {
+    "check": "FR4 tension, ultimate pressure [MPa]",
+    "applied": 33.04793868167508,
+    "allowable": 240.0,
+    "MS": 6.262177599387729,
+    "ok": true,
+    "note": "von Karman"
+   },
+   {
+    "check": "FR4 compression, ultimate pressure [MPa]",
+    "applied": 21.07253876503443,
+    "allowable": 280.0,
+    "MS": 12.287435516056696,
+    "ok": true,
+    "note": "von Karman"
+   },
+   {
+    "check": "Cu_pattern no yield at limit pressure [MPa]",
+    "applied": 81.69487854070844,
+    "allowable": 150.0,
+    "MS": 0.8361004102020326,
+    "ok": true,
+    "note": "von Karman"
+   },
+   {
+    "check": "Cu_ground no yield at limit pressure [MPa]",
+    "applied": 171.75323396216996,
+    "allowable": 150.0,
+    "MS": -0.1266539992310205,
+    "ok": false,
+    "note": "von Karman"
+   },
+   {
+    "check": "Cu_pattern acoustic fatigue, 3-sigma [MPa]",
+    "applied": 26.749484648097066,
+    "allowable": 60.0,
+    "MS": 1.2430338673559582,
+    "ok": true,
+    "note": "Miles, von Karman"
+   },
+   {
+    "check": "FR4 acoustic fatigue, 3-sigma [MPa]",
+    "applied": 5.646261146167039,
+    "allowable": 75.0,
+    "MS": 12.283126312872316,
+    "ok": true,
+    "note": "Miles, von Karman"
+   },
+   {
+    "check": "Cu_ground acoustic fatigue, 3-sigma [MPa]",
+    "applied": 38.96145936209546,
+    "allowable": 60.0,
+    "MS": 0.5399833831268743,
+    "ok": true,
+    "note": "Miles, von Karman"
+   }
+  ],
+  "pass": false
+ },
+ "bare_bonded_Al": {
+  "skin": "Al2024",
+  "thermal_mismatch_strain": 0.002088,
+  "checks": [
+   {
+    "check": "Cu no yield at limit skin strain + thermal [MPa]",
+    "applied": 778.5818181818182,
+    "allowable": 150.0,
+    "MS": -0.8073420204567745,
+    "ok": false,
+    "note": "equal-biaxial strain"
+   },
+   {
+    "check": "FR4 at ultimate skin strain + thermal [MPa]",
+    "applied": 147.42752517546538,
+    "allowable": 240.0,
+    "MS": 0.6279185295578738,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cu fatigue, +/-50 % limit strain per flight [MPa]",
+    "applied": 265.90909090909093,
+    "allowable": 60.0,
+    "MS": -0.7743589743589744,
+    "ok": false,
+    "note": "ground-air-ground + gusts"
+   },
+   {
+    "check": "adhesive shear at board edge, ultimate + thermal [MPa]",
+    "applied": 131.4067256848468,
+    "allowable": 24.0,
+    "MS": -0.8173609465198967,
+    "ok": false,
+    "note": "Volkersen"
+   }
+  ],
+  "pass_": false
+ },
+ "bare_bonded_CFRP": {
+  "skin": "CFRP_QI",
+  "thermal_mismatch_strain": 0.002668,
+  "checks": [
+   {
+    "check": "Cu no yield at limit skin strain + thermal [MPa]",
+    "applied": 1128.1636363636364,
+    "allowable": 150.0,
+    "MS": -0.8670405647149834,
+    "ok": false,
+    "note": "equal-biaxial strain"
+   },
+   {
+    "check": "FR4 at ultimate skin strain + thermal [MPa]",
+    "applied": 160.40687620791374,
+    "allowable": 240.0,
+    "MS": 0.49619521103896114,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "Cu fatigue, +/-50 % limit strain per flight [MPa]",
+    "applied": 265.90909090909093,
+    "allowable": 60.0,
+    "MS": -0.7743589743589744,
+    "ok": false,
+    "note": "ground-air-ground + gusts"
+   },
+   {
+    "check": "adhesive shear at board edge, ultimate + thermal [MPa]",
+    "applied": 135.86283793174746,
+    "allowable": 24.0,
+    "MS": -0.8233512536220042,
+    "ok": false,
+    "note": "Volkersen"
+   }
+  ],
+  "pass_": false
+ },
+ "thermal": {
+  "T_max_C": 85.0,
+  "recovery_T_C": {
+   "VD_390KEAS_6km": 9.107660034917103,
+   "MD_0.89_11km": -25.953693230000027,
+   "cruise_M0.85_11km": -28.637726749999985,
+   "VD_390KEAS_SL_hotday": 57.82934930790026
+  },
+  "checks": [
+   {
+    "check": "FR4 standard (Tg 135): max operating temperature [C]",
+    "applied": 85.0,
+    "allowable": 87,
+    "MS": 0.0235294117647058,
+    "ok": true
+   },
+   {
+    "check": "FR4 high-Tg (Tg 180): max operating temperature [C]",
+    "applied": 85.0,
+    "allowable": 132,
+    "MS": 0.5529411764705883,
+    "ok": true
+   },
+   {
+    "check": "epoxy film adhesive, 120 C cure: max operating temperature [C]",
+    "applied": 85.0,
+    "allowable": 72,
+    "MS": -0.15294117647058825,
+    "ok": false
+   },
+   {
+    "check": "epoxy film adhesive, 177 C cure (Tg 180): max operating temperature [C]",
+    "applied": 85.0,
+    "allowable": 132,
+    "MS": 0.5529411764705883,
+    "ok": true
+   },
+   {
+    "check": "cyanate-ester quartz cover: max operating temperature [C]",
+    "applied": 85.0,
+    "allowable": 182,
+    "MS": 1.1411764705882352,
+    "ok": true
+   },
+   {
+    "check": "epoxy CFRP backing (177 C cure): max operating temperature [C]",
+    "applied": 85.0,
+    "allowable": 132,
+    "MS": 0.5529411764705883,
+    "ok": true
+   }
+  ]
+ },
+ "sizing": [
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 3.0,
+   "face_mm": 0.25,
+   "mass": 8.54736,
+   "ok": false,
+   "min_MS": -0.4230852875386786,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 3.0,
+   "face_mm": 0.5,
+   "mass": 9.32236,
+   "ok": false,
+   "min_MS": -0.44328183197571114,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 3.0,
+   "face_mm": 0.75,
+   "mass": 10.09736,
+   "ok": false,
+   "min_MS": -0.2953540784885279,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 4.0,
+   "face_mm": 0.25,
+   "mass": 8.59536,
+   "ok": false,
+   "min_MS": -0.5370038335097462,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 4.0,
+   "face_mm": 0.5,
+   "mass": 9.37036,
+   "ok": false,
+   "min_MS": -0.33148948757347574,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 4.0,
+   "face_mm": 0.75,
+   "mass": 10.14536,
+   "ok": false,
+   "min_MS": -0.17083516033678958,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 5.0,
+   "face_mm": 0.25,
+   "mass": 8.64336,
+   "ok": false,
+   "min_MS": -0.4449917355094727,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 5.0,
+   "face_mm": 0.5,
+   "mass": 9.41836,
+   "ok": false,
+   "min_MS": -0.211461991052599,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 5.0,
+   "face_mm": 0.75,
+   "mass": 10.19336,
+   "ok": false,
+   "min_MS": -0.03909132540246241,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 6.0,
+   "face_mm": 0.25,
+   "mass": 8.69136,
+   "ok": false,
+   "min_MS": -0.3456347496918598,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 6.0,
+   "face_mm": 0.5,
+   "mass": 9.46636,
+   "ok": false,
+   "min_MS": -0.08551058602340988,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 6.0,
+   "face_mm": 0.75,
+   "mass": 10.24136,
+   "ok": true,
+   "min_MS": 0.09738012205666458,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 8.0,
+   "face_mm": 0.25,
+   "mass": 8.78736,
+   "ok": false,
+   "min_MS": -0.1297057849742541,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 8.0,
+   "face_mm": 0.5,
+   "mass": 9.56236,
+   "ok": true,
+   "min_MS": 0.17861390751693396,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 8.0,
+   "face_mm": 0.75,
+   "mass": 10.33736,
+   "ok": true,
+   "min_MS": 0.37917236569170787,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 10.0,
+   "face_mm": 0.25,
+   "mass": 8.88336,
+   "ok": true,
+   "min_MS": 0.10354713148680661,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 10.0,
+   "face_mm": 0.5,
+   "mass": 9.65836,
+   "ok": true,
+   "min_MS": 0.45351065935272405,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 10.0,
+   "face_mm": 0.75,
+   "mass": 10.43336,
+   "ok": true,
+   "min_MS": 0.5706411892483678,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 12.7,
+   "face_mm": 0.25,
+   "mass": 9.01296,
+   "ok": true,
+   "min_MS": 0.4379147866241504,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 12.7,
+   "face_mm": 0.5,
+   "mass": 9.78796,
+   "ok": true,
+   "min_MS": 0.7457343279356918,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 12.7,
+   "face_mm": 0.75,
+   "mass": 10.56296,
+   "ok": true,
+   "min_MS": 0.6013135344034275,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 15.0,
+   "face_mm": 0.25,
+   "mass": 9.12336,
+   "ok": true,
+   "min_MS": 0.5581025982675494,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 15.0,
+   "face_mm": 0.5,
+   "mass": 9.89836,
+   "ok": true,
+   "min_MS": 0.7277657330530702,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 15.0,
+   "face_mm": 0.75,
+   "mass": 10.67336,
+   "ok": true,
+   "min_MS": 0.6216771669545489,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 20.0,
+   "face_mm": 0.25,
+   "mass": 9.36336,
+   "ok": true,
+   "min_MS": 0.5253304658180429,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 20.0,
+   "face_mm": 0.5,
+   "mass": 10.13836,
+   "ok": true,
+   "min_MS": 0.7052576239610426,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 20.0,
+   "face_mm": 0.75,
+   "mass": 10.91336,
+   "ok": true,
+   "min_MS": 0.6540157528991797,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 25.0,
+   "face_mm": 0.25,
+   "mass": 9.60336,
+   "ok": true,
+   "min_MS": 0.5074534742328936,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 25.0,
+   "face_mm": 0.5,
+   "mass": 10.37836,
+   "ok": true,
+   "min_MS": 0.6932784386998134,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "CFRP_QI",
+   "core_mm": 25.0,
+   "face_mm": 0.75,
+   "mass": 11.153360000000001,
+   "ok": true,
+   "min_MS": 0.676162036130882,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 3.0,
+   "face_mm": 0.25,
+   "mass": 8.72236,
+   "ok": false,
+   "min_MS": -0.5883225278761037,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 3.0,
+   "face_mm": 0.5,
+   "mass": 9.67236,
+   "ok": false,
+   "min_MS": -0.5928935572791397,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 3.0,
+   "face_mm": 0.75,
+   "mass": 10.62236,
+   "ok": false,
+   "min_MS": -0.45964653013753354,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 4.0,
+   "face_mm": 0.25,
+   "mass": 8.77036,
+   "ok": false,
+   "min_MS": -0.5291520859807488,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 4.0,
+   "face_mm": 0.5,
+   "mass": 9.72036,
+   "ok": false,
+   "min_MS": -0.5104015978682064,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 4.0,
+   "face_mm": 0.75,
+   "mass": 10.67036,
+   "ok": false,
+   "min_MS": -0.35806905169303915,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 5.0,
+   "face_mm": 0.25,
+   "mass": 8.81836,
+   "ok": false,
+   "min_MS": -0.6178539303715416,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 5.0,
+   "face_mm": 0.5,
+   "mass": 9.76836,
+   "ok": false,
+   "min_MS": -0.41926497328561485,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 5.0,
+   "face_mm": 0.75,
+   "mass": 10.71836,
+   "ok": false,
+   "min_MS": -0.2481819702076431,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 6.0,
+   "face_mm": 0.25,
+   "mass": 8.86636,
+   "ok": false,
+   "min_MS": -0.5511528466213274,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 6.0,
+   "face_mm": 0.5,
+   "mass": 9.81636,
+   "ok": false,
+   "min_MS": -0.3210744540848576,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 6.0,
+   "face_mm": 0.75,
+   "mass": 10.76636,
+   "ok": false,
+   "min_MS": -0.13195265510127696,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 8.0,
+   "face_mm": 0.25,
+   "mass": 8.96236,
+   "ok": false,
+   "min_MS": -0.4007521638326558,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 8.0,
+   "face_mm": 0.5,
+   "mass": 9.91236,
+   "ok": false,
+   "min_MS": -0.10799343962505747,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 8.0,
+   "face_mm": 0.75,
+   "mass": 10.86236,
+   "ok": true,
+   "min_MS": 0.11447454138751634,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 10.0,
+   "face_mm": 0.25,
+   "mass": 9.05836,
+   "ok": false,
+   "min_MS": -0.23120855191878542,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 10.0,
+   "face_mm": 0.5,
+   "mass": 10.00836,
+   "ok": true,
+   "min_MS": 0.1221050808949824,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 10.0,
+   "face_mm": 0.75,
+   "mass": 10.95836,
+   "ok": true,
+   "min_MS": 0.3741011530031124,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 12.7,
+   "face_mm": 0.25,
+   "mass": 9.18796,
+   "ok": true,
+   "min_MS": 0.02222407935855064,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 12.7,
+   "face_mm": 0.5,
+   "mass": 10.13796,
+   "ok": true,
+   "min_MS": 0.4521691457154615,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 12.7,
+   "face_mm": 0.75,
+   "mass": 11.08796,
+   "ok": true,
+   "min_MS": 0.738455113194717,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 15.0,
+   "face_mm": 0.25,
+   "mass": 9.29836,
+   "ok": true,
+   "min_MS": 0.2561622012595073,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 15.0,
+   "face_mm": 0.5,
+   "mass": 10.24836,
+   "ok": true,
+   "min_MS": 0.7462197117896103,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 15.0,
+   "face_mm": 0.75,
+   "mass": 11.19836,
+   "ok": true,
+   "min_MS": 1.0573844166820883,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 20.0,
+   "face_mm": 0.25,
+   "mass": 9.538359999999999,
+   "ok": true,
+   "min_MS": 0.8083299464962885,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 20.0,
+   "face_mm": 0.5,
+   "mass": 10.48836,
+   "ok": true,
+   "min_MS": 1.413116817107905,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 20.0,
+   "face_mm": 0.75,
+   "mass": 11.43836,
+   "ok": true,
+   "min_MS": 1.7676832411066825,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 25.0,
+   "face_mm": 0.25,
+   "mass": 9.77836,
+   "ok": true,
+   "min_MS": 1.4044614111556935,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 25.0,
+   "face_mm": 0.5,
+   "mass": 10.72836,
+   "ok": true,
+   "min_MS": 2.1048170022565653,
+   "failing": []
+  },
+  {
+   "cover": "quartz_CE",
+   "backing": "eglass_EP",
+   "core_mm": 25.0,
+   "face_mm": 0.75,
+   "mass": 11.67836,
+   "ok": true,
+   "min_MS": 2.2431606587313198,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 3.0,
+   "face_mm": 0.25,
+   "mass": 8.62236,
+   "ok": false,
+   "min_MS": -0.4155218508815449,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 3.0,
+   "face_mm": 0.5,
+   "mass": 9.39736,
+   "ok": false,
+   "min_MS": -0.43691093020023275,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 3.0,
+   "face_mm": 0.75,
+   "mass": 10.17236,
+   "ok": false,
+   "min_MS": -0.28808982841273967,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 4.0,
+   "face_mm": 0.25,
+   "mass": 8.67036,
+   "ok": false,
+   "min_MS": -0.5318664389118003,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 4.0,
+   "face_mm": 0.5,
+   "mass": 9.445359999999999,
+   "ok": false,
+   "min_MS": -0.32518262285084076,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 4.0,
+   "face_mm": 0.75,
+   "mass": 10.22036,
+   "ok": false,
+   "min_MS": -0.1637665414182612,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 5.0,
+   "face_mm": 0.25,
+   "mass": 8.71836,
+   "ok": false,
+   "min_MS": -0.4398063049340356,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 5.0,
+   "face_mm": 0.5,
+   "mass": 9.49336,
+   "ok": false,
+   "min_MS": -0.2051760262000849,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 5.0,
+   "face_mm": 0.75,
+   "mass": 10.26836,
+   "ok": false,
+   "min_MS": -0.03214008014973979,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 6.0,
+   "face_mm": 0.25,
+   "mass": 8.76636,
+   "ok": false,
+   "min_MS": -0.3403937888534434,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 6.0,
+   "face_mm": 0.5,
+   "mass": 9.54136,
+   "ok": false,
+   "min_MS": -0.07922341258935695,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 6.0,
+   "face_mm": 0.75,
+   "mass": 10.31636,
+   "ok": true,
+   "min_MS": 0.10425714910710848,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 8.0,
+   "face_mm": 0.25,
+   "mass": 8.86236,
+   "ok": false,
+   "min_MS": -0.12434665142830459,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 8.0,
+   "face_mm": 0.5,
+   "mass": 9.63736,
+   "ok": true,
+   "min_MS": 0.18493458676447005,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 8.0,
+   "face_mm": 0.75,
+   "mass": 10.41236,
+   "ok": true,
+   "min_MS": 0.3859689651765861,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 10.0,
+   "face_mm": 0.25,
+   "mass": 8.95836,
+   "ok": true,
+   "min_MS": 0.10902401845264054,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 10.0,
+   "face_mm": 0.5,
+   "mass": 9.73336,
+   "ok": true,
+   "min_MS": 0.45988076634097785,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 10.0,
+   "face_mm": 0.75,
+   "mass": 10.50836,
+   "ok": true,
+   "min_MS": 0.6622194925331446,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 12.7,
+   "face_mm": 0.25,
+   "mass": 9.08796,
+   "ok": true,
+   "min_MS": 0.44354173503399874,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 12.7,
+   "face_mm": 0.5,
+   "mass": 9.86296,
+   "ok": true,
+   "min_MS": 0.6598566003291852,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 12.7,
+   "face_mm": 0.75,
+   "mass": 10.63796,
+   "ok": true,
+   "min_MS": 0.6970584862662133,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 15.0,
+   "face_mm": 0.25,
+   "mass": 9.19836,
+   "ok": true,
+   "min_MS": 0.4852649637002244,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 15.0,
+   "face_mm": 0.5,
+   "mass": 9.97336,
+   "ok": true,
+   "min_MS": 0.642302867198171,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 15.0,
+   "face_mm": 0.75,
+   "mass": 10.74836,
+   "ok": true,
+   "min_MS": 0.7200293030760199,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 20.0,
+   "face_mm": 0.25,
+   "mass": 9.43836,
+   "ok": true,
+   "min_MS": 0.4528276461442553,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 20.0,
+   "face_mm": 0.5,
+   "mass": 10.21336,
+   "ok": true,
+   "min_MS": 0.6204429051088416,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 20.0,
+   "face_mm": 0.75,
+   "mass": 10.98836,
+   "ok": true,
+   "min_MS": 0.7562872061328176,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 25.0,
+   "face_mm": 0.25,
+   "mass": 9.67836,
+   "ok": true,
+   "min_MS": 0.43526327905344075,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 25.0,
+   "face_mm": 0.5,
+   "mass": 10.45336,
+   "ok": true,
+   "min_MS": 0.6089018400541522,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "CFRP_QI",
+   "core_mm": 25.0,
+   "face_mm": 0.75,
+   "mass": 11.22836,
+   "ok": true,
+   "min_MS": 0.7794022426622336,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 3.0,
+   "face_mm": 0.25,
+   "mass": 8.79736,
+   "ok": false,
+   "min_MS": -0.5834146911381233,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 3.0,
+   "face_mm": 0.5,
+   "mass": 9.74736,
+   "ok": false,
+   "min_MS": -0.5876762069847538,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 3.0,
+   "face_mm": 0.75,
+   "mass": 10.69736,
+   "ok": false,
+   "min_MS": -0.4535103150859101,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 4.0,
+   "face_mm": 0.25,
+   "mass": 8.84536,
+   "ok": false,
+   "min_MS": -0.5236360579558152,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 4.0,
+   "face_mm": 0.5,
+   "mass": 9.79536,
+   "ok": false,
+   "min_MS": -0.5051774669811964,
+   "failing": [
+    "deflection at limit pressure [mm]",
+    "core shear at edge, ultimate [MPa]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 4.0,
+   "face_mm": 0.75,
+   "mass": 10.74536,
+   "ok": false,
+   "min_MS": -0.35198252824370424,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 5.0,
+   "face_mm": 0.25,
+   "mass": 8.89336,
+   "ok": false,
+   "min_MS": -0.6135432643051919,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 5.0,
+   "face_mm": 0.5,
+   "mass": 9.84336,
+   "ok": false,
+   "min_MS": -0.4140112812817808,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 5.0,
+   "face_mm": 0.75,
+   "mass": 10.79336,
+   "ok": false,
+   "min_MS": -0.24210662927988502,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 6.0,
+   "face_mm": 0.25,
+   "mass": 8.94136,
+   "ok": false,
+   "min_MS": -0.5467970734223753,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 6.0,
+   "face_mm": 0.5,
+   "mass": 9.89136,
+   "ok": false,
+   "min_MS": -0.31578030599860485,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 6.0,
+   "face_mm": 0.75,
+   "mass": 10.84136,
+   "ok": false,
+   "min_MS": -0.12586818657777132,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 8.0,
+   "face_mm": 0.25,
+   "mass": 9.03736,
+   "ok": false,
+   "min_MS": -0.39630355081644464,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 8.0,
+   "face_mm": 0.5,
+   "mass": 9.98736,
+   "ok": false,
+   "min_MS": -0.1026044377538532,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 8.0,
+   "face_mm": 0.75,
+   "mass": 10.93736,
+   "ok": true,
+   "min_MS": 0.12060682818195478,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 10.0,
+   "face_mm": 0.25,
+   "mass": 9.13336,
+   "ok": false,
+   "min_MS": -0.22666776230122299,
+   "failing": [
+    "deflection at limit pressure [mm]"
+   ]
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 10.0,
+   "face_mm": 0.5,
+   "mass": 10.08336,
+   "ok": true,
+   "min_MS": 0.1275945494078099,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 10.0,
+   "face_mm": 0.75,
+   "mass": 11.03336,
+   "ok": true,
+   "min_MS": 0.3802973820326383,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 12.7,
+   "face_mm": 0.25,
+   "mass": 9.26296,
+   "ok": true,
+   "min_MS": 0.02688624106193349,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 12.7,
+   "face_mm": 0.5,
+   "mass": 10.21296,
+   "ok": true,
+   "min_MS": 0.4577916203479675,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 12.7,
+   "face_mm": 0.75,
+   "mass": 11.16296,
+   "ok": true,
+   "min_MS": 0.7447421662486082,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 15.0,
+   "face_mm": 0.25,
+   "mass": 9.37336,
+   "ok": true,
+   "min_MS": 0.26092427250840866,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 15.0,
+   "face_mm": 0.5,
+   "mass": 10.32336,
+   "ok": true,
+   "min_MS": 0.7519485859214523,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 15.0,
+   "face_mm": 0.75,
+   "mass": 11.27336,
+   "ok": true,
+   "min_MS": 1.0637450002595434,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 20.0,
+   "face_mm": 0.25,
+   "mass": 9.61336,
+   "ok": true,
+   "min_MS": 0.8132956320417606,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 20.0,
+   "face_mm": 0.5,
+   "mass": 10.56336,
+   "ok": true,
+   "min_MS": 1.419048498122427,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 20.0,
+   "face_mm": 0.75,
+   "mass": 11.51336,
+   "ok": true,
+   "min_MS": 1.7741805365861545,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 25.0,
+   "face_mm": 0.25,
+   "mass": 9.85336,
+   "ok": true,
+   "min_MS": 1.4096094076604153,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 25.0,
+   "face_mm": 0.5,
+   "mass": 10.80336,
+   "ok": true,
+   "min_MS": 2.110912438629971,
+   "failing": []
+  },
+  {
+   "cover": "eglass_EP",
+   "backing": "eglass_EP",
+   "core_mm": 25.0,
+   "face_mm": 0.75,
+   "mass": 11.75336,
+   "ok": true,
+   "min_MS": 2.498694130793482,
+   "failing": []
+  }
+ ],
+ "selected": {
+  "cover": "quartz_CE",
+  "backing": "CFRP_QI",
+  "core_mm": 10.0,
+  "face_mm": 0.25,
+  "mass": 8.88336,
+  "ok": true,
+  "min_MS": 0.10354713148680661,
+  "failing": []
+ },
+ "selected_panel": {
+  "areal_mass_kg_m2": 8.88336,
+  "thickness_mm": 14.72,
+  "p_limit_kPa": 24.87323415009618,
+  "p_ult_kPa": 37.30985122514427,
+  "w_limit_linear_mm": 0.9061688182295415,
+  "w_over_t": 0.061560381673202554,
+  "f1_Hz": 344.53623971946246,
+  "acoustic_equiv_rms_pressure_kPa": 1.6532738561501492,
+  "cold_bow_mm": 3.7712505472550064,
+  "checks": [
+   {
+    "check": "deflection at limit pressure [mm]",
+    "applied": 0.9061688182295415,
+    "allowable": 1.0,
+    "MS": 0.10354713148680661,
+    "ok": 1.0,
+    "note": "incl. core shear"
+   },
+   {
+    "check": "cover tension, ultimate + thermal [MPa]",
+    "applied": 0.0,
+    "allowable": 320.0,
+    "MS": Infinity,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "cover compression, ultimate + thermal [MPa]",
+    "applied": 38.097849608700606,
+    "allowable": 280.0,
+    "MS": 6.349496175659608,
+    "ok": 1.0,
+    "note": ""
+   },
+   {
+    "check": "FR4 tension, ultimate + thermal [MPa]",
+    "applied": 15.159993948125303,
+    "allowable": 240.0,
+    "MS": 14.831140884438057,
+    "ok": 1.0,
+    "note": ""
+   },
+   {
+    "check": "FR4 compression, ultimate + thermal [MPa]",
+    "applied": 4.688659275473345,
+    "allowable": 280.0,
+    "MS": 58.718564209751094,
+    "ok": 1.0,
+    "note": ""
+   },
+   {
+    "check": "face_in tension, ultimate + thermal [MPa]",
+    "applied": 0.0,
+    "allowable": 400.0,
+    "MS": Infinity,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "face_in compression, ultimate + thermal [MPa]",
+    "applied": 132.35220729046196,
+    "allowable": 360.0,
+    "MS": 1.7200150822565359,
+    "ok": 1.0,
+    "note": ""
+   },
+   {
+    "check": "face_out tension, ultimate + thermal [MPa]",
+    "applied": 40.895716708141876,
+    "allowable": 400.0,
+    "MS": 8.780975422307845,
+    "ok": 1.0,
+    "note": ""
+   },
+   {
+    "check": "face_out compression, ultimate + thermal [MPa]",
+    "applied": 66.13827368705365,
+    "allowable": 360.0,
+    "MS": 4.443141768462408,
+    "ok": 1.0,
+    "note": ""
+   },
+   {
+    "check": "Cu_pattern no yield, limit pressure alone [MPa]",
+    "applied": 26.20751273273142,
+    "allowable": 150.0,
+    "MS": 4.723549637454153,
+    "ok": 1.0,
+    "note": ""
+   },
+   {
+    "check": "Cu_ground no yield, limit pressure alone [MPa]",
+    "applied": 1.3186775765843806,
+    "allowable": 150.0,
+    "MS": 112.7503227957571,
+    "ok": 1.0,
+    "note": ""
+   },
+   {
+    "check": "Cu_pattern shakedown, limit pressure + thermal cycle range [MPa]",
+    "applied": 135.44374621133665,
+    "allowable": 300.0,
+    "MS": 1.2149416890160558,
+    "ok": true,
+    "note": "first-cycle yield allowed, then elastic"
+   },
+   {
+    "check": "Cu_ground shakedown, limit pressure + thermal cycle range [MPa]",
+    "applied": 140.0841967137565,
+    "allowable": 300.0,
+    "MS": 1.1415691922266595,
+    "ok": true,
+    "note": "first-cycle yield allowed, then elastic"
+   },
+   {
+    "check": "core shear at edge, ultimate [MPa]",
+    "applied": 0.30638678349417725,
+    "allowable": 0.56,
+    "MS": 0.8277550800772142,
+    "ok": 1.0,
+    "note": "ribbon-W (weak) direction"
+   },
+   {
+    "check": "core flatwise tension (suction), ultimate [MPa]",
+    "applied": 0.037309851225144276,
+    "allowable": 1.6,
+    "MS": 41.88411632479816,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "check": "inner/outer CFRP face wrinkling, ultimate [MPa]",
+    "applied": 132.35220729046196,
+    "allowable": 216.01645965105794,
+    "MS": 0.6321334118514945,
+    "ok": 1.0,
+    "note": "0.5 (Ef Ec Gc)^(1/3)"
+   },
+   {
+    "check": "FR4 (upper face) wrinkling, ultimate [MPa]",
+    "applied": 4.688659275473345,
+    "allowable": 170.17283460460007,
+    "MS": 35.29456196460772,
+    "ok": 1.0,
+    "note": ""
+   },
+   {
+    "check": "PU_coat acoustic fatigue, 3-sigma [MPa]",
+    "applied": 0.003392733410134786,
+    "allowable": 10.0,
+    "MS": 2946.4759113486375,
+    "ok": 1.0,
+    "note": "Miles"
+   },
+   {
+    "check": "cover acoustic fatigue, 3-sigma [MPa]",
+    "applied": 0.7957720350945207,
+    "allowable": 100.0,
+    "MS": 124.66412941128566,
+    "ok": 1.0,
+    "note": "Miles"
+   },
+   {
+    "check": "adh_cover acoustic fatigue, 3-sigma [MPa]",
+    "applied": 0.12258779681254611,
+    "allowable": 10.0,
+    "MS": 80.57418813302762,
+    "ok": 1.0,
+    "note": "Miles"
+   },
+   {
+    "check": "Cu_pattern acoustic fatigue, 3-sigma [MPa]",
+    "applied": 5.225882011275891,
+    "allowable": 60.0,
+    "MS": 10.481315473739732,
+    "ok": 1.0,
+    "note": "Miles"
+   },
+   {
+    "check": "FR4 acoustic fatigue, 3-sigma [MPa]",
+    "applied": 0.7372903167326962,
+    "allowable": 75.0,
+    "MS": 100.72383699865024,
+    "ok": 1.0,
+    "note": "Miles"
+   },
+   {
+    "check": "Cu_ground acoustic fatigue, 3-sigma [MPa]",
+    "applied": 0.2629495403254544,
+    "allowable": 60.0,
+    "MS": 227.18066130002583,
+    "ok": 1.0,
+    "note": "Miles"
+   },
+   {
+    "check": "adh_back acoustic fatigue, 3-sigma [MPa]",
+    "applied": 0.004679239450993847,
+    "allowable": 10.0,
+    "MS": 2136.0994377892007,
+    "ok": 1.0,
+    "note": "Miles"
+   },
+   {
+    "check": "face_in acoustic fatigue, 3-sigma [MPa]",
+    "applied": 0.13294837095472042,
+    "allowable": 200.0,
+    "MS": 1503.3433670060992,
+    "ok": 1.0,
+    "note": "Miles"
+   },
+   {
+    "check": "adh_core1 acoustic fatigue, 3-sigma [MPa]",
+    "applied": 0.012058568376355877,
+    "allowable": 10.0,
+    "MS": 828.2858395701214,
+    "ok": 1.0,
+    "note": "Miles"
+   },
+   {
+    "check": "adh_core2 acoustic fatigue, 3-sigma [MPa]",
+    "applied": 0.3877293662790935,
+    "allowable": 10.0,
+    "MS": 24.791185475494387,
+    "ok": 1.0,
+    "note": "Miles"
+   },
+   {
+    "check": "face_out acoustic fatigue, 3-sigma [MPa]",
+    "applied": 6.3297630517203585,
+    "allowable": 200.0,
+    "MS": 30.596759367736876,
+    "ok": 1.0,
+    "note": "Miles"
+   },
+   {
+    "check": "core shear acoustic fatigue, 3-sigma [MPa]",
+    "applied": 0.04072982676592542,
+    "allowable": 0.21,
+    "MS": 4.155926667866067,
+    "ok": 1.0,
+    "note": ""
+   }
+  ],
+  "pass": true
+ },
+ "fr4_mm_covered": 3.0,
+ "profile": "transport"
+}

@@ -43,4 +43,4 @@ Files: `*_cells.csv` gives position and radii for every cell. `make_gerber.py` r
 - same copper, finish and 0.1 mm track and space (narrowest ring 0.124 mm, smallest gap 0.293 mm).
 After etching, laminate on the pattern side: 0.1 mm epoxy film adhesive (177 C cure), 0.5 mm quartz/cyanate
 ester and a 0.25 mm polyurethane rain-erosion coat. Bond the ground side to a CFRP/Nomex sandwich (0.25 mm
-CFRP faces, 25 mm core). Do not put CFRP or any other conductive layer on the pattern side.
+CFRP faces; a 10 mm core for an airliner, 25 mm for the supersonic case). Do not put CFRP or any other conductive layer on the pattern side.

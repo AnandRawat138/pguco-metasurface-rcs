@@ -72,6 +72,24 @@ FLUTTER_Q_MARGIN = 1.15 ** 2                             # 15 % speed margin
 W_LIMIT = 1.0e-3        # max panel deflection at limit pressure (aerodynamic smoothness)
 SPAN = 0.30             # panel span = board size, edge supported
 
+PROFILE = __import__("os").environ.get("PROFILE", "combat")
+if PROFILE == "transport":
+    # Commercial transport (CS-25 / FAR 25 type): VD 390 KEAS below the VD/MD crossover, MD 0.89, cruise M0.85.
+    def eas_point(keas, h):
+        T, rho = isa(h); a = math.sqrt(1.4 * 287.05 * T); V = keas * 0.514444 * math.sqrt(1.225 / rho)
+        return dict(M=V / a, h=h, V=V, q=0.5 * 1.225 * (keas * 0.514444) ** 2, T_rec_C=T * (1 + 0.89 * 0.2 * (V / a) ** 2) - 273.15)
+    ENVELOPE = {
+        "VD_390KEAS_6km": eas_point(390, 6000),
+        "MD_0.89_11km": flight_point(0.89, 11000),
+        "cruise_M0.85_11km": flight_point(0.85, 11000),
+        "VD_390KEAS_SL_hotday": dict(eas_point(390, 0), T_rec_C=eas_point(390, 0)["T_rec_C"] + 25.0),
+    }
+    Q_DESIGN = max(p["q"] for p in ENVELOPE.values())
+    P_LIMIT = CP_MAX * Q_DESIGN          # the panel is an external fairing: cabin pressure does not act on it
+    N_LOAD = 2.5                         # CS 25.337 positive manoeuvre limit load factor
+    SPL_DB = 150.0                       # fuselage near the engine plane
+    T_COLD, T_HOT_SOAK = -55.0, 85.0     # cold soak at altitude, hot-day ground soak
+
 
 # ---------------------------------------------------------------- laminate
 def Qiso(E, nu):
@@ -381,7 +399,7 @@ def sizing():
     """Thinnest core and lightest build-up that passes every panel check."""
     rows = []
     for cover, backing in (("quartz_CE", "CFRP_QI"), ("quartz_CE", "eglass_EP"), ("eglass_EP", "CFRP_QI"), ("eglass_EP", "eglass_EP")):
-        for core in (6e-3, 8e-3, 10e-3, 12.7e-3, 15e-3, 20e-3, 25e-3):
+        for core in (3e-3, 4e-3, 5e-3, 6e-3, 8e-3, 10e-3, 12.7e-3, 15e-3, 20e-3, 25e-3):
             for tf in (0.25e-3, 0.5e-3, 0.75e-3):
                 lam = covered_board(cover=cover, core=core, t_cfrp=tf, backing=backing)
                 r = panel_checks(lam)
@@ -416,7 +434,8 @@ if __name__ == "__main__":
     if best:
         out["selected_panel"] = panel_checks(covered_board(cover="quartz_CE", core=best["core_mm"] * 1e-3, t_cfrp=best["face_mm"] * 1e-3, backing=best["backing"]))
     out["fr4_mm_covered"] = FR4_T * 1e3
-    fn = "structural.json" if abs(FR4_T - 3.0e-3) < 1e-9 else f"structural_fr4_{FR4_T * 1e3:.1f}mm.json"
+    fn = ("structural" + ("" if PROFILE == "combat" else f"_{PROFILE}") + ("" if abs(FR4_T - 3.0e-3) < 1e-9 else f"_fr4_{FR4_T * 1e3:.1f}mm") + ".json")
+    out["profile"] = PROFILE
     json.dump(out, open(HERE / fn, "w"), indent=1, default=float)
 
     def show(title, checks):

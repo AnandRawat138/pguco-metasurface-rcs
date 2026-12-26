@@ -15,6 +15,42 @@ Short answer:
   This recovers the worst case: 8.9 dB at normal incidence and at least 7.8 dB at 30 deg TE/TM and for
   eps_r 4.2-4.6. Gerbers are in `fabrication/metasurface_covered_gerbers.zip`.
 
+## Airliner conditions (the intended use) — `PROFILE=transport FR4_MM=2.8 python structural.py`
+These cases are for a commercial transport aircraft (CS-25 / FAR 25 type):
+
+| Case | Value |
+|---|---|
+| Dive speed | VD 390 KEAS below the VD/MD crossover: q = 24.7 kPa; MD 0.89 and cruise M0.85 at 11 km (12.5 and 11.4 kPa) |
+| Limit pressure | 1.0 x q = 24.7 kPa, both signs. The panel is an external fairing, so cabin pressure does not act on it; vent its cavity |
+| Loads | +2.5 g manoeuvre on the panel's mass; ultimate factor 1.5; strength knockdown 0.8 |
+| Noise | 150 dB, flat 20-2000 Hz (fuselage near the engine plane) |
+| Temperature | -55 C cold soak to +85 C hot-day ground soak (recovery temperature at cruise is about -29 C) |
+| Flutter | none: the panel is subsonic, so panel flutter does not apply |
+| Same as before | 1 mm deflection limit, 300 mm edge-supported panel, skin strain 3000/4500 microstrain |
+
+Results (`structural_transport_fr4_2.8mm.json`):
+- **Bare board still fails.** It deflects 4.0 mm at limit pressure (allowed 1.0 mm), the copper ground yields
+  (172 MPa vs 150 MPa), and there is no rain or erosion protection. Bonded straight to an aluminium or CFRP
+  fuselage skin, the copper yields and fatigues under the skin's strain each flight, and the glue line overloads
+  at the board edge.
+- **Lightest build-up that passes:** the same front stack (0.25 mm PU coat, 0.5 mm quartz/cyanate ester, 177 C
+  adhesive, pattern, 2.8 mm FR4, ground), with a **10 mm Nomex core and 0.25 mm CFRP faces** behind it. It is
+  about 14.5 mm thick and 8.5 kg/m^2, which is 0.77 kg per 300 mm panel.
+  - Smallest margins: deflection 0.93 mm (MS +0.08); CFRP face wrinkling MS +0.62; core shear MS +0.81; copper
+    shakedown MS +1.10.
+  - First mode 348 Hz.
+  - The free panel bows 3.8 mm at -55 C. Fastening the edges flattens it, but check the fit-up.
+- **Thermal:** standard FR4 (Tg 135 C) just passes at 85 C (MS +0.02). High-Tg FR4 is still recommended, for
+  margin. The adhesive must be the 177 C-cure type: a 120 C-cure film fails at 85 C.
+- **RCS is unchanged.** The front stack and the board are the same, so the cover loss, the re-design, its
+  8.9 dB worst case and the Gerbers in sections 4-5 all apply as written. The core thickness does not affect
+  the RF: it sits behind the ground plane.
+- **Still to check by test:** copper fatigue over an airliner's life of 60,000-90,000 flight cycles. The
+  analysis gives elastic shakedown with a 140 MPa stress range per cycle. Also lightning (fuselage zones 2/3),
+  hail, and rain erosion.
+
+The rest of this file is the first, harsher run: a supersonic combat-aircraft envelope.
+
 All of this is **analysis**: closed-form and semi-analytic structural methods with typical datasheet properties,
 and the periodic MoM of `data/mom` extended to cover layers. It is a sizing study, not a qualification. See
 "Limits" at the end.
