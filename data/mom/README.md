@@ -33,3 +33,12 @@ Cost, measured on a 4-core machine:
 Expect several hours per run (an estimate, not a measured full run). Memory is about 8 GB with the default GMRES restart of 300. Set `PMOM_RESTART=150` to halve it, at the cost of more iterations.
 
 The output `supercell_<design>_0_0_M30_th0_TE_n64.json` holds the PO prediction (mean of the cell coefficients) and the full-layout result. The same 0.156 mm pixels as the 4 x 4 to 8 x 8 runs are used.
+
+### GPU version (NVIDIA)
+`supercell_gpu.py` takes the same arguments and solves the same discrete system, but runs the operator and a restarted GMRES on the GPU through CuPy (`pip install cupy-cuda12x`). It writes one file per frequency (`..._f7.json`).
+
+Checks run on the CPU code path:
+- `python supercell_gpu.py check` matches `pmom.solve` to 3e-7;
+- a 4 x 4 super-cell at 9 GHz reproduces the stored result (|Gamma00 - PO| 0.365 against 0.3647).
+
+GPU memory is about unknowns x (restart + 1) x 16 bytes, about 2.5 GB for the 30 x 30 case with the default `PMOM_RESTART=100`.
