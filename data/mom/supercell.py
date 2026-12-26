@@ -3,7 +3,7 @@ An M x M window of the seed-1 layout is solved as one super-cell (period M*10 mm
 coupling between its dissimilar neighbours is included exactly; the physical-optics/Eq. 5 prediction for the same
 periodic super-array is the mean of the M*M single-cell (locally periodic) Gammas computed by the same MoM and mesh.
 Usage: python3 supercell.py DESIGN(baseline|optimized) WINDOW_ROW WINDOW_COL M THETA POL"""
-import sys, json, time
+import sys, os, json, time
 import numpy as np
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from pmom import Cell, Kernel, solve, ring_disc_mask
@@ -30,7 +30,7 @@ for f in FREQS:
             single.append(solve(Cell(ring_disc_mask(n, a, R1[i, j] * 1e-3, k2, k3)), ker1, pol)["gamma"])
     po = np.mean(single)
     kerM = Kernel(M * n, M * a, f * 1e9, th, Q=4)
-    s = solve(csc, kerM, pol, restart=300, maxiter=60000)
+    s = solve(csc, kerM, pol, restart=int(os.environ.get("PMOM_RESTART", 300)), maxiter=int(os.environ.get("PMOM_MAXITER", 60000)))
     row = {"f": f, "po": [po.real, po.imag], "sc": [s["gamma"].real, s["gamma"].imag], "iters": s["iters"], "flag": int(s["flag"]),
            "po_dB": 20 * np.log10(abs(po)), "sc_dB": 20 * np.log10(abs(s["gamma"])), "diff_abs": abs(s["gamma"] - po), "t": time.time() - t}
     res["rows"].append(row)
