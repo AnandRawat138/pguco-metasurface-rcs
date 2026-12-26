@@ -35,3 +35,12 @@ What the PO model predicts at normal incidence, eps_r 4.4:
 A measurement is the only check here that includes everything: finite size, edges, coupling, real laminate and etching. It would also settle the unexplained 12 GHz gap.
 
 Files: `*_cells.csv` gives position and radii for every cell. `make_gerber.py` regenerates everything from the repository. The `preview_*.png` files are renders of the top copper.
+
+## Flight (covered) version
+`metasurface_covered_gerbers.zip` is the layout re-designed to work under a protective cover. It is made by
+`make_gerber_covered.py`, and `durability/README.md` explains the design. Order it the same way, except:
+- **High-Tg FR4 (Tg about 180 C), 2.8 mm**, not 3.0 mm;
+- same copper, finish and 0.1 mm track and space (narrowest ring 0.124 mm, smallest gap 0.293 mm).
+After etching, laminate on the pattern side: 0.1 mm epoxy film adhesive (177 C cure), 0.5 mm quartz/cyanate
+ester and a 0.25 mm polyurethane rain-erosion coat. Bond the ground side to a CFRP/Nomex sandwich (0.25 mm
+CFRP faces, 25 mm core). Do not put CFRP or any other conductive layer on the pattern side.
